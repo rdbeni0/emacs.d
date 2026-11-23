@@ -2072,6 +2072,10 @@ With prefix ARG, prompt for file to visit."
    '("latexmk -xelatex -interaction=nonstopmode -output-directory=%o %f"))
   :config
 
+  (add-hook 'org-mode-hook
+            (lambda ()
+              (visual-line-mode)))
+
   ;; Please create correct "lo-org.el" file inside ~/.emacs.d/data/local/lo-org.el (or other emacs dir)
   ;; And add below variables inside this file:
   ;; (setq org-agenda-files ...
