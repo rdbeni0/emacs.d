@@ -8,6 +8,10 @@
 (use-package json-mode
   :ensure t
   :config
+  (dolist (entry
+           '(("\\.jsonc\\'" . jsonc-mode)
+             ))
+    (add-to-list 'auto-mode-alist entry))
   ;; load general.el and keybindings:
   (require 'cfg-gen-op-json-mode))
 
