@@ -182,6 +182,7 @@ WARNING! Sometimes could cause errors and hang emacs."
            ("fish_variables\\'" . conf-mode)
            ("\\pkgs_arch.txt\\'" . conf-mode)
            ("\\.tmux.conf_x11\\'" . conf-mode)
+           ("\\.jsonc\\'" . jsonc-mode)
            ("\\.Xresources\\'" . conf-xdefaults-mode)
            ("Makefile.*\\'" . makefile-gmake-mode)
            ("\\abbrev_defs\\'" . emacs-lisp-mode)
