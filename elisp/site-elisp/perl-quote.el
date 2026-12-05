@@ -1,4 +1,4 @@
-;;; perl-quote.el --- helpers for Perl quoted strings
+;;; perl-quote.el --- helpers for Perl quoted strings -*- lexical-binding: t; -*
 
 ;; Copyright 2008, 2009, 2015 Kevin Ryde
 
