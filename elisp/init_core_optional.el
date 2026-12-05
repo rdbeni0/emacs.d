@@ -1,3 +1,4 @@
+;;; init_core_optional.el --- Emacs configuration -*- lexical-binding: t -*-
 (load (expand-file-name "elisp/init_core.el" user-emacs-directory))
 
 ;; Optional core packages:
