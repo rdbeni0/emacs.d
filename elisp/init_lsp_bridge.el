@@ -10,7 +10,7 @@
 (use-package cfg-op-core-dark-theme)
 (use-package cfg-op-core-mode-line)
 (use-package cfg-op-core-treemacs)
-(use-package cfg-op-core-compat)
+;; (use-package cfg-op-core-compat)
 ;; (use-package cfg-op-treemacs-orig)
 (use-package cfg-op-fonts)
 (use-package cfg-op-tree-sitter)

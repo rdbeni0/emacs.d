@@ -5,13 +5,6 @@
 ;;
 ;;; Code:
 
-(when (and (= emacs-major-version 31)
-           (memq emacs-minor-version '(1 2)))
-  ;; Emacs 31.1 and 31.2:
-  ;; Ensure Font Lock after major mode initialization.
-  (add-hook 'after-change-major-mode-hook
-            #'font-lock-ensure))
-
 (when (< emacs-major-version 28)
   ;; DIRED - reuse buffer:
   ;; https://www.emacswiki.org/emacs/DiredReuseDirectoryBuffer

@@ -1125,8 +1125,6 @@ This command is intended for interactive use."
 ;; https://codeberg.org/ashton314/emacs-bedrock/src/branch/main/init.el
 ;;
 
-(setq-default font-lock-mode t)
-
 ;; don't ask about .dir-locals.el variables:
 (setq-default enable-local-variables :all)
 
