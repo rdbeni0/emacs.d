@@ -69,25 +69,25 @@ Emacs `double-click-time' is not used."
   (or
    ;; walk load-path for a dir that actually contains icons
    (cl-loop for dir in load-path
-            for candidate = (expand-file-name "icons/default" dir)
-            when (and (file-directory-p candidate)
-                      (file-directory-p (expand-file-name "vsc" candidate)))
-            return candidate)
+          for candidate = (expand-file-name "icons/default" dir)
+          when (and (file-directory-p candidate)
+                   (file-directory-p (expand-file-name "vsc" candidate)))
+          return candidate)
    ;; package-user-dir / elpa
    (cl-loop for dir in (when (boundp 'package-user-dir)
-                         (directory-files package-user-dir t "treemacs-" t))
-            for candidate = (expand-file-name "icons/default" dir)
-            when (file-directory-p candidate)
-            return candidate)))
+                       (directory-files package-user-dir t "treemacs-" t))
+          for candidate = (expand-file-name "icons/default" dir)
+          when (file-directory-p candidate)
+          return candidate)))
 
 (defun treemacs--icons-dir ()
   "Return effective icons directory: override or auto-detect."
   (let ((override treemacs-icons-directory))
     (cond
      ((and (stringp override)
-           (not (string-empty-p override))
-           (file-directory-p override))
-      override)
+         (not (string-empty-p override))
+         (file-directory-p override))
+     override)
      (t (treemacs--find-icons-dir)))))
 
 
@@ -240,8 +240,8 @@ Do not rely on tab-id; still find the side-window after a buffer switch."
       (when (derived-mode-p 'dired-mode)
         (expand-file-name
          (if (fboundp 'dired-current-directory)
-             (dired-current-directory)
-           default-directory))))))
+           (dired-current-directory)
+         default-directory))))))
 
 (defun treemacs--root-from-buffer (buf)
   "Resolve root from BUF only (no `previous-buffer' fallback)."
@@ -254,12 +254,12 @@ Do not rely on tab-id; still find the side-window after a buffer switch."
           (or project-root
               (cond
                (file
-                (let ((dir (file-name-directory (expand-file-name file))))
-                  (or (treemacs--git-root dir) dir)))
+               (let ((dir (file-name-directory (expand-file-name file))))
+               (or (treemacs--git-root dir) dir)))
                (dired-dir
-                (or (treemacs--git-root dired-dir) dired-dir))
+               (or (treemacs--git-root dired-dir) dired-dir))
                ((and dd (file-directory-p dd))
-                (treemacs--git-root dd)))))
+               (treemacs--git-root dd)))))
       (error nil))))
 
 (defun treemacs--detect-root (&optional buf)
@@ -307,15 +307,15 @@ Order: project.el, .git, file/Dired directory, previous file buffer, $HOME."
     (or
      ;; 1. selected window (most common case)
      (let ((sel (window-buffer (selected-window))))
-       (and (funcall ready-p sel) sel))
+     (and (funcall ready-p sel) sel))
      ;; 2. MRU non-treemacs window
      (let ((win (get-mru-window nil t t)))
-       (and (window-live-p win)
-            (let ((b (window-buffer win)))
-              (and (funcall ready-p b) b))))
+     (and (window-live-p win)
+       (let ((b (window-buffer win)))
+         (and (funcall ready-p b) b))))
      ;; 3. last known good
      (and (buffer-live-p treemacs--last-file-buffer)
-          treemacs--last-file-buffer))))
+        treemacs--last-file-buffer))))
 
 (defun treemacs--follow (&optional generation)
   "Re-detect root from the best candidate and redraw the *visible* tree.
@@ -345,7 +345,7 @@ GENERATION discards stale scheduled calls."
                         (treemacs--render)
                       (error
                        (message "treemacs--follow: render failed: %s"
-                                (error-message-string err))))))))))))))
+                            (error-message-string err))))))))))))))
 
 (defun treemacs--schedule-follow (&rest _)
   "Schedule last-wins follow via generation counter (no artificial delay)."
@@ -776,27 +776,27 @@ Tries mapped path, then KEY.png / vsc/KEY.png / .svg variants."
   (let ((name (downcase (file-name-nondirectory (directory-file-name path)))))
     (cond
      ((member name '("docs" "doc" "documentation"))
-      (if open-p "dir-docs-open" "dir-docs-closed"))
+     (if open-p "dir-docs-open" "dir-docs-closed"))
      ((member name '("test" "tests" "__tests__" "spec" "specs"))
-      (if open-p "dir-test-open" "dir-test-closed"))
+     (if open-p "dir-test-open" "dir-test-closed"))
      ((member name '("src" "source" "sources" "lib" "library"))
-      (if open-p "dir-src-open" "dir-src-closed"))
+     (if open-p "dir-src-open" "dir-src-closed"))
      ((member name '(".git"))
-      (if open-p "dir-git-open" "dir-git-closed"))
+     (if open-p "dir-git-open" "dir-git-closed"))
      ((member name '(".github" ".gitlab"))
-      (if open-p "dir-github-open" "dir-github-closed"))
+     (if open-p "dir-github-open" "dir-github-closed"))
      ((member name '("images" "img" "icons" "assets" "static"))
-      (if open-p "dir-images-open" "dir-images-closed"))
+     (if open-p "dir-images-open" "dir-images-closed"))
      ((member name '("private" "secret" "secrets"))
-      (if open-p "dir-private-open" "dir-private-closed"))
+     (if open-p "dir-private-open" "dir-private-closed"))
      ((member name '("public" "www" "web" "dist" "out" "output" "build"))
-      (if open-p "dir-public-open" "dir-public-closed"))
+     (if open-p "dir-public-open" "dir-public-closed"))
      ((member name '("services" "service" "api" "server"))
-      (if open-p "dir-services-open" "dir-services-closed"))
+     (if open-p "dir-services-open" "dir-services-closed"))
      ((member name '("tmp" "temp" "cache" ".cache"))
-      (if open-p "dir-temp-open" "dir-temp-closed"))
+     (if open-p "dir-temp-open" "dir-temp-closed"))
      ((member name '("bin" "obj" "binary" "binaries"))
-      (if open-p "dir-binary-open" "dir-binary-closed"))
+     (if open-p "dir-binary-open" "dir-binary-closed"))
      (t (if open-p "dir-open" "dir-closed")))))
 
 (defun treemacs--icon (path dir-p open-p &optional root-p)
@@ -804,17 +804,17 @@ Tries mapped path, then KEY.png / vsc/KEY.png / .svg variants."
 DIR-P non-nil means directory, OPEN-P means expanded, ROOT-P means root node."
   (cond
    ((and (treemacs--icons-dir) (display-graphic-p))
-    (cond
-     (root-p
-      (treemacs--png-icon (if open-p "root-open" "root-closed")
-                          (propertize "• " 'face 'treemacs-root-face)))
-     (dir-p
-      (treemacs--png-icon (treemacs--dir-icon-key path open-p)
-                          (propertize (if open-p "▾ " "▸ ")
-                                      'face 'treemacs-term-node-face)))
-     (t
-      (treemacs--png-icon (treemacs--ext-key path)
-                          (propertize "  " 'face 'treemacs-file-face)))))
+   (cond
+   (root-p
+   (treemacs--png-icon (if open-p "root-open" "root-closed")
+     (propertize "• " 'face 'treemacs-root-face)))
+   (dir-p
+   (treemacs--png-icon (treemacs--dir-icon-key path open-p)
+       (propertize (if open-p "▾ " "▸ ")
+               'face 'treemacs-term-node-face)))
+   (t
+   (treemacs--png-icon (treemacs--ext-key path)
+               (propertize "  " 'face 'treemacs-file-face)))))
    (t (if dir-p (propertize (if open-p "▾ " "▸ ") 'face 'treemacs-term-node-face) "  "))))
 
 
@@ -851,11 +851,11 @@ DIR-P non-nil means directory, OPEN-P means expanded, ROOT-P means root node."
     (add-text-properties
      start (1- (point))
      (list 'treemacs-path path
-           'treemacs-dir-p dir-p
-           'treemacs-depth depth
-           'mouse-face 'highlight
-           'help-echo path
-           'face face))
+         'treemacs-dir-p dir-p
+         'treemacs-depth depth
+         'mouse-face 'highlight
+         'help-echo path
+         'face face))
     (when open-p
       (dolist (e (treemacs--list-dir path))
         (treemacs--insert-node (cdr e) (1+ depth))))))
@@ -883,12 +883,12 @@ the new tree is fully inserted so an empty buffer is never shown."
         (add-text-properties
          start (1- (point))
          (list 'treemacs-path root
-               'treemacs-dir-p t
-               'treemacs-depth 0
-               'treemacs-root t
-               'face 'treemacs-root-face
-               'mouse-face 'highlight
-               'help-echo root))
+             'treemacs-dir-p t
+             'treemacs-depth 0
+             'treemacs-root t
+             'face 'treemacs-root-face
+             'mouse-face 'highlight
+             'help-echo root))
         (puthash root t treemacs--expanded)
         (dolist (e (treemacs--list-dir root))
           (treemacs--insert-node (cdr e) 1))))
@@ -914,13 +914,13 @@ Preserve the current window scroll position (do not jump to the top)."
          (ws (and win (window-start win)))
          (found
           (save-excursion
-            (goto-char (point-min))
-            (catch 'found
-              (while (not (eobp))
-                (when (equal (treemacs--path-at-point) path)
-                  (throw 'found (line-beginning-position)))
-                (forward-line 1))
-              nil))))
+          (goto-char (point-min))
+          (catch 'found
+          (while (not (eobp))
+          (when (equal (treemacs--path-at-point) path)
+          (throw 'found (line-beginning-position)))
+          (forward-line 1))
+          nil))))
     (when found
       (goto-char found)
       (when (and win (window-live-p win) ws)
@@ -949,10 +949,10 @@ Preserve the current window scroll position (do not jump to the top)."
      ((null path) nil)
      ((file-directory-p path) (treemacs-toggle-node path))
      (t
-      (let ((treemacs--follow-inhibit t)
-            (win (get-mru-window nil t t)))
-        (when win (select-window win))
-        (find-file path))))))
+     (let ((treemacs--follow-inhibit t)
+     (win (get-mru-window nil t t)))
+     (when win (select-window win))
+     (find-file path))))))
 
 (defun treemacs-visit-node-vertical-split ()
   "Visit file at point in a vertical split."
@@ -1234,9 +1234,9 @@ binding for `q' in `special-mode' buffers)."
                       (get-buffer-window (current-buffer))))))
     (cond
      ((and win (window-live-p win))
-      (quit-window nil win))
+     (quit-window nil win))
      ((eq major-mode 'treemacs-mode)
-      (bury-buffer)))))
+     (bury-buffer)))))
 
 ;; Workspace stubs (no config-file workspaces – per-tab isolation instead)
 (defun treemacs-switch-workspace ()
@@ -1298,55 +1298,55 @@ binding for `q' in `special-mode' buffers)."
          (open-p (and path dir-p (gethash path treemacs--expanded)))
          (menu
           (easy-menu-create-menu
-           nil
-           `(("New"
-              ["New File"      treemacs-create-file t]
-              ["New Directory" treemacs-create-dir t])
-             ["Open" treemacs-visit-node-no-split :active ,(and path (not dir-p))]
-             ("Open With" :active ,path
-              ["Open Directly"                treemacs-visit-node-no-split]
-              ["Open In External Application" treemacs-visit-node-in-external-application]
-              ["Open With Vertical Split"     treemacs-visit-node-vertical-split]
-              ["Open With Horizontal Split"   treemacs-visit-node-horizontal-split])
-             ["Open Tags"  treemacs-toggle-node :active ,(and path dir-p (not open-p))]
-             ["Close Tags" treemacs-toggle-node :active ,(and path dir-p open-p)]
-             ["--" :active ,path]
-             ["Rename" treemacs-rename-file :active ,path]
-             ["Delete" treemacs-delete-file :active ,path]
-             ["Move"   treemacs-move-file   :active ,path]
-             ("Copy"
-              ["Copy File"          treemacs-copy-file                    :active ,path]
-              ["Copy Absolute Path" treemacs-copy-absolute-path-at-point  :active ,path]
-              ["Copy Relative Path" treemacs-copy-relative-path-at-point  :active ,path]
-              ["Copy Project Path"  treemacs-copy-project-path-at-point   :active ,path]
-              ["Copy Filename"      treemacs-copy-filename-at-point       :active ,path])
-             ["--" t]
-             ("Projects"
-              ["Rescan Root (project.el / git)" treemacs-rescan-root]
-              ["Refresh" treemacs-refresh])
-             ("Workspaces"
-              ["Switch Workspace (tab)" treemacs-switch-workspace]
-              ["Create Workspace (tab)" treemacs-create-workspace]
-              ["Next Workspace (tab)"   treemacs-next-workspace])
-             ("Toggles"
-              [,(format "Dotfile Visibility (Currently %s)"
-                        (if treemacs-show-hidden-files "Enabled" "Disabled"))
-               treemacs-toggle-show-dotfiles]
-              [,(format "Follow-Mode (Currently %s)"
-                        (if treemacs-follow-mode "Enabled" "Disabled"))
-               (lambda ()
-                 (interactive)
-                 (setq treemacs-follow-mode (not treemacs-follow-mode))
-                 (message "Follow %s" (if treemacs-follow-mode "on" "off")))]
-              [,(format "Git Colours (Currently %s)"
-                        (if treemacs-git-mode "Enabled" "Disabled"))
-               (lambda ()
-                 (interactive)
-                 (setq treemacs-git-mode (not treemacs-git-mode))
-                 (treemacs-refresh))])
-             ("Help"
-              ["Refresh" treemacs-refresh]
-              ["Quit"    treemacs-quit]))))
+          nil
+          `(("New"
+          ["New File"      treemacs-create-file t]
+          ["New Directory" treemacs-create-dir t])
+          ["Open" treemacs-visit-node-no-split :active ,(and path (not dir-p))]
+          ("Open With" :active ,path
+          ["Open Directly"                treemacs-visit-node-no-split]
+          ["Open In External Application" treemacs-visit-node-in-external-application]
+          ["Open With Vertical Split"     treemacs-visit-node-vertical-split]
+          ["Open With Horizontal Split"   treemacs-visit-node-horizontal-split])
+          ["Open Tags"  treemacs-toggle-node :active ,(and path dir-p (not open-p))]
+          ["Close Tags" treemacs-toggle-node :active ,(and path dir-p open-p)]
+          ["--" :active ,path]
+          ["Rename" treemacs-rename-file :active ,path]
+          ["Delete" treemacs-delete-file :active ,path]
+          ["Move"   treemacs-move-file   :active ,path]
+          ("Copy"
+          ["Copy File"          treemacs-copy-file                    :active ,path]
+          ["Copy Absolute Path" treemacs-copy-absolute-path-at-point  :active ,path]
+          ["Copy Relative Path" treemacs-copy-relative-path-at-point  :active ,path]
+          ["Copy Project Path"  treemacs-copy-project-path-at-point   :active ,path]
+          ["Copy Filename"      treemacs-copy-filename-at-point       :active ,path])
+          ["--" t]
+          ("Projects"
+          ["Rescan Root (project.el / git)" treemacs-rescan-root]
+          ["Refresh" treemacs-refresh])
+          ("Workspaces"
+          ["Switch Workspace (tab)" treemacs-switch-workspace]
+          ["Create Workspace (tab)" treemacs-create-workspace]
+          ["Next Workspace (tab)"   treemacs-next-workspace])
+          ("Toggles"
+          [,(format "Dotfile Visibility (Currently %s)"
+          (if treemacs-show-hidden-files "Enabled" "Disabled"))
+          treemacs-toggle-show-dotfiles]
+          [,(format "Follow-Mode (Currently %s)"
+          (if treemacs-follow-mode "Enabled" "Disabled"))
+          (lambda ()
+          (interactive)
+          (setq treemacs-follow-mode (not treemacs-follow-mode))
+          (message "Follow %s" (if treemacs-follow-mode "on" "off")))]
+          [,(format "Git Colours (Currently %s)"
+          (if treemacs-git-mode "Enabled" "Disabled"))
+          (lambda ()
+          (interactive)
+          (setq treemacs-git-mode (not treemacs-git-mode))
+          (treemacs-refresh))])
+          ("Help"
+          ["Refresh" treemacs-refresh]
+          ["Quit"    treemacs-quit]))))
          (choice (x-popup-menu event menu)))
     (when choice
       (let ((cmd (lookup-key menu (apply #'vector choice))))
@@ -1361,11 +1361,11 @@ binding for `q' in `special-mode' buffers)."
   (display-buffer
    buf
    `((display-buffer-in-side-window)
-     (side . left)
-     (slot . -1)
-     (window-width . ,treemacs-width)
-     (window-parameters . ((no-other-window . t)
-                          (no-delete-other-windows . t))))))
+   (side . left)
+   (slot . -1)
+   (window-width . ,treemacs-width)
+   (window-parameters . ((no-other-window . t)
+                     (no-delete-other-windows . t))))))
 
 ;;;###autoload
 (defun treemacs ()
@@ -1431,8 +1431,10 @@ Mouse bindings for single-click open are installed here.")
     (define-key map [mouse-1] #'treemacs-leftclick-action)
     (define-key map [double-mouse-1] #'treemacs-doubleclick-action)
     (define-key map [triple-mouse-1] #'ignore)
-    (define-key map [down-mouse-3] #'ignore)
-    (define-key map [mouse-3] #'treemacs-rightclick-menu)))
+    ;; Right-click: bind on *down* so we win against context-menu-mode
+    ;; (which also binds down-mouse-3).  mouse-3 itself is ignored.
+    (define-key map [down-mouse-3] #'treemacs-rightclick-menu)
+    (define-key map [mouse-3] #'ignore)))
 
 (treemacs--install-mouse-keys)
 
@@ -1456,6 +1458,17 @@ Mouse bindings for single-click open are installed here.")
                         (directory-file-name (or treemacs--root "?"))))))
   (use-local-map treemacs-mode-map)
   (treemacs--install-mouse-keys)
+
+  ;; Make sure our right-click wins over context-menu-mode
+  (when (boundp 'context-menu-mode)
+    (setq-local minor-mode-overriding-map-alist
+                (cons (cons 'context-menu-mode
+                            (let ((map (make-sparse-keymap)))
+                              (define-key map [down-mouse-3] #'treemacs-rightclick-menu)
+                              (define-key map [mouse-3] #'ignore)
+                              map))
+                      (bound-and-true-p minor-mode-overriding-map-alist))))
+
   (treemacs--install-hooks))
 
 (with-eval-after-load 'evil
