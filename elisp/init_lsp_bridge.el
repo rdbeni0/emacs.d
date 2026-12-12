@@ -39,6 +39,7 @@
 (use-package cfg-op-json)
 (use-package cfg-op-groovy-jenkins)
 (use-package cfg-op-elm)
+(use-package cfg-op-ocaml)
 (use-package cfg-op-haskell)
 (use-package cfg-op-scheme)
 (use-package cfg-op-nix)
