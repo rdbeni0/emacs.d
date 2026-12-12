@@ -231,11 +231,13 @@ The list of parsers is defined in `php-ts-mode--language-source-alist`."
       '((yaml-mode       . yaml-ts-mode)
         (bash-mode       . bash-ts-mode)
         (php-mode        . php-ts-mode)
+        (json-mode       . json-ts-mode)
         (js2-mode        . js-ts-mode)
         (nix-mode        . nix-ts-mode) ;; comment to disable nix-ts-mode
         (cperl-mode      . perl-ts-mode)
         (typescript-mode . typescript-ts-mode)
         (json-mode       . json-ts-mode)
+        (jsonc-mode      . json-ts-mode)
         (lua-mode        . lua-ts-mode)
         (rust-mode       . rust-ts-mode)
         (css-mode        . css-ts-mode)

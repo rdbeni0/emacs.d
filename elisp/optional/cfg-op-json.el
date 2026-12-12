@@ -12,6 +12,13 @@
            '(("\\.jsonc\\'" . jsonc-mode)
              ))
     (add-to-list 'auto-mode-alist entry))
+
+  (add-hook 'jsonc-mode-hook
+            (lambda () (flycheck-mode -1)))
+
+  (add-hook 'json-ts-mode-hook
+            (lambda () (flycheck-mode -1)))
+
   ;; load general.el and keybindings:
   (require 'cfg-gen-op-json-mode))
 
