@@ -9,7 +9,7 @@
   :config
 
   ;; load general.el and keybindings:
-  (require 'cfg-gen-op-ocaml-mode))
+  (require 'cfg-gen-op-ocaml))
 
 (provide 'cfg-op-ocaml)
 ;;; cfg-op-ocaml.el ends here
