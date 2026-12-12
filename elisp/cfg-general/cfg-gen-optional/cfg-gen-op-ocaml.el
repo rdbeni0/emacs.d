@@ -1,4 +1,4 @@
-;;; cfg-gen-op-ocaml-mode.el --- general.el for ocaml-mode -*- lexical-binding: t -*-
+;;; cfg-gen-op-ocaml.el --- general.el for ocaml -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;
 ;;; Code:
@@ -15,5 +15,5 @@
   "="  '(:ignore t :which-key "format")
   "=n" '(ocaml-format-buffer :which-key "ocaml-format-buffer"))
 
-(provide 'cfg-gen-op-ocaml-mode)
-;;; cfg-gen-op-ocaml-mode.el ends here
+(provide 'cfg-gen-op-ocaml)
+;;; cfg-gen-op-ocaml.el ends here
