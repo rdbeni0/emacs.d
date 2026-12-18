@@ -513,6 +513,7 @@ GENERATION discards stale scheduled calls."
           ("js" . "js.png") ("mjs" . "js.png") ("cjs" . "js.png")
           ("ts" . "ts.png") ("tsx" . "ts.png")
           ("json" . "json.png")
+          ("jsonc" . "jsonc.png")
           ("yml" . "yaml.png") ("yaml" . "yaml.png")
           ("md" . "markdown.png") ("markdown" . "markdown.png") ("rst" . "markdown.png")
           ("html" . "html.png") ("htm" . "html.png")

@@ -187,7 +187,7 @@ WARNING! Sometimes could cause errors and hang emacs."
            ("\\abbrev_defs\\'" . emacs-lisp-mode)
            ("\\.gcs\\'" . text-mode)
            ("\\.zsh\\'" . sh-mode)
-           ("\\.bashrc\\'" . sh-mode)
+           ("bashrc" . sh-mode)
            ("\\.bash_profile\\'" . sh-mode)
            ("zlogin\\'" . sh-mode)
            ("zshenv\\'" . sh-mode)
